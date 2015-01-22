@@ -1,4 +1,4 @@
-Requires [python 2.7](https://wiki.python.org/moin/BeginnersGuide/Download) to be installed and requires the installation of the python package `setuptools`.
+Requires [python 2.7](https://wiki.python.org/moin/BeginnersGuide/Download) to be installed and the installation of the python package `setuptools`.
 
 ## With PIP
 Open a terminal/command prompt and type:
