@@ -57,13 +57,16 @@ Different elements of the returned JSON file can be extracted using `.retrieve(k
 * taxon_id -- taxonomic ID for the returned name (datasource dependent)
 * gni_uuid -- Global Names Unique ID
 
-### Generating a taxonomic tree
-`taxTree` creates a Newick string from lists of names, lineages and ranks. It can be used in conjunction with `Resolver`, like:
+### Advanced Features
+All of the examples listed below can be found in this [example script](https://raw.githubusercontent.com/DomBennett/TaxonNamesResolver/master/example.py).
+
+#### The taxonomic dictionary
+This is a holder for taxonomic information. It takes the minimum following arguments: `idents`, `ranks` and `lineages`. It can be used to find out things like how many different taxonomic families are represented in the list of names or what the highest unique taxonomic names, IDs and/or ranks are for each name provided.
 
 ```{python}
 # IMPORT
 from taxon_names_resolver import Resolver
-from taxon_names_resolver import taxTree
+from taxon_names_resolver import TaxDict
 
 # EXAMPLE NAMES
 terms = ['Homo sapiens', 'Gorilla gorilla', 'Pongo pongo', 'Macca mulatta',
@@ -74,11 +77,69 @@ terms = ['Homo sapiens', 'Gorilla gorilla', 'Pongo pongo', 'Macca mulatta',
 resolver = Resolver(terms=terms, datasource="NCBI")
 resolver.main()
 
+# CREATE TAXDICT
+# extract the unique names for each term ('idents', query_name is best as it is
+#  guaranteed to be unique)
+idents = resolver.retrieve('query_name')
+# extract the lists of names for all known parental taxonomic groups for each
+#  term ('lineages', e.g. Homo, Primate, Mammalia)
+lineages = resolver.retrieve('classification_path')
+# for Taxonomic IDs instead of names, use:
+#  lineages = resolver.retrieve('classification_path_ids')
+# extract the lists of corresponding rank names for 'lineages' ('ranks', e.g.
+#  species, genus etc.) for each entity
+ranks = resolver.retrieve('classification_path_ranks')
+# optional extra data slots are also possible, for example a list of 1s and 0s
+# it could be anything, just as long as its in the same order
+extra = [1, 1, 1, 0, 0, 1, 1, 0, 1, 0]
+# create a taxonomy specifying the names and order of 'ranks'. N.B. this is the
+#  default and is based on NCBI's taxonomy.
+taxonomy = ['subspecies', 'species', 'subgenus', 'genus', 'tribe', 'subfamily',
+            'family', 'superfamily', 'parvorder', 'infraorder', 'suborder',
+            'order', 'superorder', 'parvclass', 'infraclass', 'subclass',
+            'class', 'superclass', 'subphylum', 'phylum', 'kingdom',
+            'superkingdom']
+# use 'idents', 'ranks', 'lineages' and 'taxonomy' (optional) to construct a
+#  TaxDict
+taxdict = TaxDict(idents=idents, ranks=ranks, lineages=lineages,
+                  taxonomy=taxonomy, extra=extra)
+
+# EXPLORE TAXDICT
+# a dictionary for each ident with: 'lineage', 'taxref', 'ident', 'cident' and
+#  'rank' (+ 'extra')
+# the lineage
+taxdict['Homo sapiens']['lineage']  # N.B. not all lineages are named, ''
+# the ident is the same format as lineage e.g. it could be an ID
+taxdict['Homo sapiens']['ident']
+# the 'cident' (Contextual Ident), the highest named taxonomic group unique to
+#  this ident among all other idents
+taxdict['Arabidopsis thaliana']['cident']  # A. thaliana is the only plant
+# the 'taxref', a holder of 'ident' and taxonomic posistion. Requires printing
+#  e.g. C. tytonis could only resolved to the genus level (22/01/2015)
+print taxdict['Chlorotalpa tytonis']['taxref']
+# check the taxonomy
+print taxdict.taxonomy
+# check the hierarchy, a dictionary of taxrefs ranked and grouped in the form:
+#  {'rank':[([taxref1, taxref2, ....],'lineage1'),
+#           ([taxref3, taxref4, ....],'lineage2'), ....]}
+print taxdict.hierarchy
+# we've also added an extra data slot
+taxdict['Homo sapiens']['extra']
+```
+
+#### Generating a taxonomic tree
+`taxTree` creates a Newick string from lists of names, lineages and ranks imported from `TaxDict`. A tree can be generated, so:
+
+```{python}
+# IMPORT
+from taxon_names_resolver import taxTree
+
 # CREATE TREE
 ranks = resolver.retrieve('classification_path_ranks')
 idents = resolver.retrieve('query_name')
 lineages = resolver.retrieve('classification_path')
-treestring = taxTree(idents, ranks, lineages)
+taxdict = TaxDict(idents, ranks, lineages)
+treestring = taxTree(taxdict)
 
 # SAVE
 with open('example.tre', 'w') as file:
@@ -110,9 +171,10 @@ tree <- read.tree('example.tre')
 plot(tree)
 ```
 
-`taxTree` by default uses all the taxonomic levels available in NCBI's taxonomy. To change this use the argument `taxonomy` to select with which ranks you would like to build a tree, e.g.
+`taxTree` uses all the taxonomic levels available in NCBI's taxonomy as inherited from `TaxDict`. To change this use the argument `taxonomy` to select with which ranks you would like to build a tree, e.g.
 
 ```{python}
 taxonomy = ['family', 'superfamily', 'order', 'class', 'kingdom', 'superkingdom']
-treestring = taxTree(idents, ranks, lineages, taxonomy=taxonomy)
+taxdict = TaxDict(idents, ranks, lineages, taxonomy=taxonomy)
+treestring = taxTree(taxdict)
 ```
