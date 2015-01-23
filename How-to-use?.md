@@ -22,9 +22,9 @@ For example, to resolve a list of Hymenopteran names that are located in a file 
 TaxonNamesResolver.py -n /Desktop/names.txt -t 7399 -d NCBI
 ```
 
-Here we're specifying the parent taxonomic group ID with `-t` (use NCBI's taxonomy browser, e.g. for [Hymenoptera](http://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=7399&lvl=3&lin=f&keep=1&srchmode=1&unlock)) and we're searching against NCBI as the primary datasource.
+Here we're specifying the parent taxonomic group ID with `-t` (use NCBI's taxonomy browser, e.g. for [Hymenoptera](http://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=7399&lvl=3&lin=f&keep=1&srchmode=1&unlock)) and we're searching against NCBI as the primary datasource with `-d`. (Note, for Windows file paths are specified with backslashes.)
 
-TaxonNamesResolver will search each of the names from the list, returning its best guess and relevant taxonomic information (e.g. lineages and taxonomic IDs). These results are saved as a JSON file and a CSV file and can be found in the output folder called `resolved_names`.
+TaxonNamesResolver will search each of the names from the list, returning its best guess and relevant taxonomic information (e.g. lineages and taxonomic IDs). These results are saved as JSON and CSV files and can be found in the output folder called `resolved_names`.
 
 # Within python
 ## Running
