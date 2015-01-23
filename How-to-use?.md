@@ -1,5 +1,30 @@
 # Command-line usage
-Open a terminal/command prompt and type: `TaxonNamesResolver.py`. The program will then ask for: a filepath to a list of names, the datasource you wish to search against and a taxonomic ID of a parent clade for names given (optional). It will then search online and write results to 'resolved_names' folder in the working directory.
+TaxonNamesResolver can be called by typing `TaxonNamesResolver.py` into a terminal/command prompt. We can see all available commands by typing `TaxonNamesResolver.py -h`, which displays the following:
+```
+usage: TaxonNamesResolver.py [-h] [-names NAMES] [-datasource DATASOURCE]
+                             [-taxonid TAXONID] [--verbose] [--details]
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -names NAMES, -n NAMES
+                        .txt file of taxonomic names
+  -datasource DATASOURCE, -d DATASOURCE
+                        taxonomic datasource by which names will be resolved
+                        (default NCBI)
+  -taxonid TAXONID, -t TAXONID
+                        parent taxonomic ID
+  --verbose             increase output verbosity
+  --details             display information about the program
+```
+
+For example, to resolve a list of Hymenopteran names that are located in a file called 'names.txt' on the Desktop, we could type:
+```
+TaxonNamesResolver.py -n /Desktop/names.txt -t 7399 -d NCBI
+```
+
+Here we're specifying the parent taxonomic group ID with `-t` (use NCBI's taxonomy browser, e.g. for [Hymenoptera](http://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?mode=Info&id=7399&lvl=3&lin=f&keep=1&srchmode=1&unlock)) and we're searching against NCBI as the primary datasource.
+
+TaxonNamesResolver will search each of the names from the list, returning its best guess and relevant taxonomic information (e.g. lineages and taxonomic IDs). These results are saved as a JSON file and a CSV file and can be found in the output folder called `resolved_names`.
 
 # Within python
 ## Running
