@@ -1,4 +1,10 @@
-# Command-line usage
+TaxonNamesResolver returns best guess taxonomic names and metadata for lists of taxonomic names by searching online taxonomic datasources through the [Global Names Resolver API](http://resolver.globalnames.biodinfo.org/). It attempts to find the best matching name by selecting names only under the parent taxonomic ID provided and those which are semantically most similar (based on the GNR's matching algorithms). It returns metadata associated with the primary datasource selected by the user (default NCBI). It attempts to maximise names resolution by searching the primary datasource and secondary datasources.
+
+Example usage of TaxonNamesResolver is the conversion of taxonomic names (which may contain typos, defunct names etc.) into NCBI taxonomic IDs that could then be used to search for sequence data.
+
+Use the command-line to simply find best guess taxonomic names and metadata for lists of names. Advanced features such as creating taxonomic dictionaries or generating a taxonomic tree, can be used by importing TaxonNamesResolver into a python session -- see examples below.
+
+## Command-line usage
 TaxonNamesResolver can be called by typing `TaxonNamesResolver.py` into a terminal/command prompt. We can see all available commands by typing `TaxonNamesResolver.py -h`, which displays the following:
 ```
 usage: TaxonNamesResolver.py [-h] [-names NAMES] [-datasource DATASOURCE]
@@ -26,8 +32,8 @@ Here we're specifying the parent taxonomic group ID with `-t` (use NCBI's taxono
 
 TaxonNamesResolver will search each of the names from the list, returning its best guess and relevant taxonomic information (e.g. lineages and taxonomic IDs). These results are saved as JSON and CSV files and can be found in the output folder called `resolved_names`.
 
-# Within python
-## Running
+## Within python
+### Running
 The `taxon_names_resolver` is a python package and can be imported into a session and run, so:
 ```{python}
 from taxon_names_resolver import Resolver
@@ -51,7 +57,7 @@ Different elements of the returned JSON file can be extracted using `.retrieve(k
 * taxon_id -- taxonomic ID for the returned name (datasource dependent)
 * gni_uuid -- Global Names Unique ID
 
-## Generating a taxonomic tree
+### Generating a taxonomic tree
 `taxTree` creates a Newick string from lists of names, lineages and ranks. It can be used in conjunction with `Resolver`, like:
 
 ```{python}
