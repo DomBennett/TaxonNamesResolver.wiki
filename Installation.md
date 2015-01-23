@@ -1,7 +1,7 @@
 Requires [python 2.7](https://wiki.python.org/moin/BeginnersGuide/Download) and the python package `setuptools`.
 
 ### With PIP
-`pip` is a tool for managing python packages, if you do not have installed see the installation [docs](https://pip.pypa.io/en/latest/installing.html).
+`pip` is a tool for managing python packages (if you do not have it installed, see the installation [docs](https://pip.pypa.io/en/latest/installing.html)).
 
 To install with `pip`, simply open a terminal/command prompt and type:
 ```
