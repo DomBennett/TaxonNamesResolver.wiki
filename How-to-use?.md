@@ -35,7 +35,7 @@ TaxonNamesResolver will search each of the names from the list, returning its be
 ## Within python
 ### Running
 The `taxon_names_resolver` is a python package and can be imported into a session and run, so:
-```{python}
+```python
 from taxon_names_resolver import Resolver
 resolver = Resolver(input_file, datasource, taxon_id)
 resolver.main()  # to run the search
@@ -63,7 +63,7 @@ All of the examples listed below can be found in this [example script](https://r
 #### The taxonomic dictionary
 This is a holder for taxonomic information. It takes the minimum following arguments: `idents`, `ranks` and `lineages`. It can be used to find out things like how many different taxonomic families are represented in the list of names or what the highest unique taxonomic names, IDs and/or ranks are for each name provided.
 
-```{python}
+```python
 # IMPORT
 from taxon_names_resolver import Resolver
 from taxon_names_resolver import TaxDict
@@ -130,7 +130,7 @@ taxdict['Homo sapiens']['extra']
 #### Generating a taxonomic tree
 `taxTree` creates a Newick string from lists of names, lineages and ranks imported from `TaxDict`. A tree can be generated, so:
 
-```{python}
+```python
 # IMPORT
 from taxon_names_resolver import taxTree
 
@@ -151,7 +151,7 @@ with open('example.tre', 'w') as file:
 The tree can be visualised with [FigTree](http://tree.bio.ed.ac.uk/software/figtree/) or via one of these websites [Trex-Online](http://www.trex.uqam.ca/index.php?action=newick) or [ETE](http://etetoolkit.org/treeview/).
 
 Alternatively it can be viewed in python using the following code:
-```{python}
+```python
 # IMPORT
 from Bio import Phylo
 from cStringIO import StringIO
@@ -162,7 +162,7 @@ Phylo.draw_ascii(tree)  # Draw as ASCII
 ```
 
 Or `R` if it has been saved as a .tre:
-```{R}
+```R
 # LIBRARY
 library(ape)
 
@@ -173,7 +173,7 @@ plot(tree)
 
 `taxTree` uses all the taxonomic levels available in NCBI's taxonomy as inherited from `TaxDict`. To change this use the argument `taxonomy` to select with which ranks you would like to build a tree, e.g.
 
-```{python}
+```python
 taxonomy = ['family', 'superfamily', 'order', 'class', 'kingdom', 'superkingdom']
 taxdict = TaxDict(idents, ranks, lineages, taxonomy=taxonomy)
 treestring = taxTree(taxdict)
